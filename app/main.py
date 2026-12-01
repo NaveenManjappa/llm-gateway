@@ -1,8 +1,10 @@
-from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
-from app.routers import chat
+from fastapi import FastAPI
+
 from app.db import create_db_and_tables
+from app.routers import auth, chat
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -12,8 +14,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="LLM Gateway",lifespan=lifespan)
 
 app.include_router(chat.router)
-
-
+app.include_router(auth.router)
 
 
 @app.get("/health")

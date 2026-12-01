@@ -10,4 +10,13 @@ class User(SQLModel, table=True):
     password_hash:str
     role: str = Field(default="user")
     tier: str = Field(default="basic")
-    
+
+class UserCreate(SQLModel):
+    username: str
+    password: str=Field(min_length=8)
+
+class UserPublic(SQLModel):
+    id: int
+    username: str
+    role: str
+    tier: str
