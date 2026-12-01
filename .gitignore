@@ -10,3 +10,4 @@ wheels/
 .venv
 llm_gateway.db
 *.db
+.env
