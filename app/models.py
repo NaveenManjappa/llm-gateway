@@ -20,3 +20,7 @@ class UserPublic(SQLModel):
     username: str
     role: str
     tier: str
+
+class Token(SQLModel):
+    access_token: str
+    token_type: str = "bearer"
